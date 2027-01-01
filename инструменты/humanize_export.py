@@ -439,7 +439,13 @@ def render_reasoning(doc: dict, s: dict, title: str) -> str:
 # Индекс
 # --------------------------------------------------------------------------- #
 
-def render_index(doc: dict, s: dict, title: str, files: list[tuple[str, str, int]]) -> str:
+def render_index(
+    doc: dict,
+    s: dict,
+    title: str,
+    files: list[tuple[str, str, int]],
+    script: str = "humanize_export.py",
+) -> str:
     src = doc["source"]
     o = [f"# {title} — карта разбора\n"]
     o.append(
@@ -517,7 +523,7 @@ def render_index(doc: dict, s: dict, title: str, files: list[tuple[str, str, int
             o.append(f"- {w}\n")
     o.append("\n## Как пересобрать\n")
     o.append(
-        "```bash\npython3 humanize_export.py <экспорт.json> -o . --title \"Название разговора\"\n```\n"
+        f"```bash\npython3 {script} <экспорт.json> -o . --title \"Название разговора\"\n```\n"
         "Скрипт не требует зависимостей и ничего не отправляет в сеть; "
         "на выходе те же четыре файла + JSON.\n"
     )
@@ -525,6 +531,17 @@ def render_index(doc: dict, s: dict, title: str, files: list[tuple[str, str, int
 
 
 # --------------------------------------------------------------------------- #
+
+def script_hint(out_dir: str) -> str:
+    """Путь к этому скрипту относительно выходной папки — чтобы команда «как
+    пересобрать» работала из папки разговора. Если относительный путь уводит
+    слишком далеко (генерация во временную папку), печатается просто имя файла."""
+    rel = os.path.relpath(os.path.abspath(__file__), os.path.abspath(out_dir))
+    parts = rel.split(os.sep)
+    if parts.count("..") > 2 or not os.path.isfile(os.path.join(out_dir, rel)):
+        return os.path.basename(__file__)
+    return rel.replace(os.sep, "/")
+
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Разложить экспорт Arena Agent на читаемые слои")
@@ -550,7 +567,7 @@ def main() -> int:
     ]
 
     content = {
-        "00-индекс.md": render_index(doc, s, title, files),
+        "00-индекс.md": render_index(doc, s, title, files, script_hint(args.out)),
         "01-беседа.md": render_dialog(doc, s, title),
         "02-инструменты.md": render_tools_md(doc, s, title, args.out_limit),
         "03-размышления.md": render_reasoning(doc, s, title),
