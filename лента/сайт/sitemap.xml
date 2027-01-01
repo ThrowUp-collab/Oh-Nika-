@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oh, Nika! — A tiny friend in your corner</title>
+<meta name="description" content="Meet Nika, an AI companion for your Windows desktop. Close the window under her and see what happens.">
+<meta name="theme-color" content="#fcfaf6">
+<link rel="icon" href="media/icon.png">
+<link rel="stylesheet" href="style.css?v=4">
+<script src="main.js?v=4" defer></script>
+<script src="actor.js" defer></script>
+</head>
+<body id="home">
+<noscript><p class="wrap">Open this page in your browser with JavaScript enabled to try the window and watch the film.</p></noscript>
+<header class="wrap"><a href="#home" aria-label="Oh, Nika! Home"><img class="brand" src="media/logo.svg" alt="Oh, Nika!"></a>
+<nav><a class="questions" href="#faq">FAQ</a><a href="#availability"><span class="dot"></span>In development</a></nav></header>
+<main>
+<section class="wrap hero" aria-labelledby="heading">
+ <div class="intro">
+  <h1 id="heading">A tiny friend<br>in your <em>corner.</em></h1>
+  <p>Meet Nika, your AI companion for Windows. She lives on your desktop, helps with little tasks and has strong opinions about gravity.</p>
+  <button class="watch" type="button" aria-haspopup="dialog"><svg width="20" height="22" viewBox="0 0 20 22" fill="currentColor" aria-hidden="true"><path d="M3 4Q3 1 6 3L17 10Q19 11 17 12L6 19Q3 21 3 18Z"/></svg>Watch the film <span>0:42</span></button>
+ </div>
+ <div class="stage" aria-label="Interactive preview of Nika falling from a window">
+ <div class="glow"></div>
+ <svg class="stars" viewBox="0 0 600 620" aria-hidden="true">
+ <g fill="#8554e0"><path d="M120 111q4 23 19 25-16 3-19 26-4-23-20-26 16-2 20-25Z"/><path d="M460 89q3 14 13 16-10 2-13 16-2-14-12-16 10-2 12-16Z"/></g>
+ <path fill="#f3a347" d="M83 171q2 13 11 15-9 2-11 17-2-15-11-17 9-2 11-15Z"/>
+ <g stroke="#7e55c3" fill="none" stroke-width="4" stroke-linecap="round"><path d="M430 184l8-14m5 26 17-9m-8 22 17-1"/></g>
+ </svg>
+ <div class="dock" aria-hidden="true"><i></i><i></i><img src="media/icon.png" alt=""><i></i><i></i></div>
+ <div class="pane">
+  <div class="bar"><span class="fileicon"></span>Lantern Pass<span class="controls" aria-hidden="true">– 　□</span><button type="button" class="close" aria-label="Close the window under Nika">×</button></div>
+  <img class="pass" src="media/pass.webp" alt="A glowing bridge crossing a violet canyon">
+ </div>
+ <button class="hint" type="button" aria-label="Try closing Nika’s window">Try the ×
+ <svg viewBox="0 0 95 92" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7C38 5 56 24 48 36C40 47 28 34 39 28C57 20 78 46 66 78M56 64L66 79L80 65"/></svg></button>
+ <div class="actor nika">
+  <img src="media/smile.webp" data-falling="media/curious.webp" data-landed="media/happy.webp" alt="Nika, with lavender hair and a pink dress, perched on a window">
+  <canvas data-model="media/companion.bin" role="button" aria-label="Nika in 3D. Swipe or use arrow keys to turn, tap or press Enter to wave." tabindex="-1"></canvas>
+ </div>
+ <div class="turn-cue" hidden>Drag to turn · Tap to wave</div>
+ <div class="response"><p role="status" aria-live="polite"></p><button class="again" type="button">Put it back ↺</button></div>
+ </div>
+</section>
+<section class="faq" id="faq">
+ <div class="wrap faqgrid"><div class="host"><h2>Ask<br><em>Nika.</em></h2>
+ <div class="perch">
+ <div class="actor night">
+  <img src="media/look.webp" alt="" loading="lazy">
+  <canvas role="button" aria-label="Pick up Nika. Hold and drag, or press Enter to lift her." tabindex="-1"></canvas>
+ </div>
+ <span class="grab-cue" hidden>Pick me up!</span>
+ </div></div>
+ <div class="prompts">
+ <details id="availability" open><summary>Can I download you yet?</summary><p>Not yet! I’m still in development for Windows. There’s no public release date yet.</p></details>
+ <details><summary>What can you do today?</summary><p>I can start a chat, set reminders, sort copies of files you choose and move a window for you. Close the one I’m standing on and… well, you’ve seen what happens.</p></details>
+ <details><summary>What powers you?</summary><p>That’s my little trade secret for now. I’m still in early development, so I’m keeping the technical details under wraps.</p></details>
+ <details><summary>Can you see my whole screen?</summary><p>Screen sharing starts off. If you turn it on, selected content may leave your device for processing. You can stop anytime. I find window edges locally either way.</p></details>
+ <details><summary>Is everything in the film live?</summary><p>We tested a bridge in Roblox Studio, patch notes on real websites and a letter in Microsoft Word. My offers to help were staged, and the film adds visual effects.</p></details>
+ </div></div>
+</section>
+</main>
+<footer class="wrap"><img class="brand" src="media/logo.svg" alt="Oh, Nika!"><a href="#home">Back to top ↑</a></footer>
+<dialog aria-label="Oh, Nika! Film"><button class="dismiss" aria-label="Close film">×</button>
+<video playsinline controls preload="none" poster="media/desk.webp"><track kind="captions" src="data:text/vtt;base64,V0VCVlRUCgowMDowMC4wMDAgLS0+IDAwOjAxLjkzMApXZWxsLCB0aGVyZSBnb2VzIHRoZSBicmlkZ2UuCgowMDowMS45ODAgLS0+IDAwOjAzLjM3MApZb3VyIGR1bydzIHdhaXRpbmcuCgowMDowMy41NDAgLS0+IDAwOjA1LjA1NQpBbmQgdGhhdCB0aGFuay15b3Ugbm90ZSB0byBEYWQ/CgowMDowNS4wODAgLS0+IDAwOjA1Ljg4MApOZWVkcyB3b3JrLgoKMDA6MDUuOTIwIC0tPiAwMDowNi45OTAKTWVldCBOaWthLgoKMDA6MDYuOTkwIC0tPiAwMDowOC45NTAKWW91ciB0aW55IGRlc2t0b3AgY29tcGFuaW9uLgoKMDA6MDkuODMwIC0tPiAwMDoxMS42NjAKU2hlIGhlbHBzIHlvdSBmaW5kIHRoZSB3b3Jkcy4KCjAwOjEzLjMwMCAtLT4gMDA6MTUuNzIwClNraXBzIHN0cmFpZ2h0IHRvIHdoYXQgY2hhbmdlZApmb3IgeW91ciBtYWlucy4KCjAwOjE3LjI5MCAtLT4gMDA6MTguNTUwCkFuZCB0aGF0IGJyaWRnZT8KCjAwOjIwLjg2MCAtLT4gMDA6MjMuMzYwClNoZSBldmVuIGxpdCBldmVyeSBzaW5nbGUgbGFudGVybi4KCjAwOjIzLjQ2MCAtLT4gMDA6MjQuNDkwCkFsbW9zdC4KCjAwOjI5LjQ1MCAtLT4gMDA6MzEuMTgwClNoZSBjYW4gc3RhcnQgYSBjb252ZXJzYXRpb24KCjAwOjMxLjE4MCAtLT4gMDA6MzMuNTYwCmFuZCByZW1lbWJlciB3aGF0CnlvdSBjaG9vc2UgdG8gc2hhcmUuCgowMDozMy45MjAgLS0+IDAwOjM0LjkyMApBbmQgbmV4dD8KCjAwOjM0LjkyMCAtLT4gMDA6MzcuODQwCldlJ3JlIHdvcmtpbmcgb24gY29ubmVjdGluZwptb3JlIG9mIHlvdXIgZmF2b3JpdGUgYXBwcy4KCjAwOjM3Ljg0MCAtLT4gMDA6MzkuNDEwCldpdGggeW91ciBwZXJtaXNzaW9uLCBvZiBjb3Vyc2UuCgowMDozOS41NTAgLS0+IDAwOjQwLjk4MApPaCwgTmlrYSEKCjAwOjQwLjk4MCAtLT4gMDA6NDIuMzYwCkluIHlvdXIgY29ybmVyLgo=" srclang="en" label="English"></video><div class="film-status" role="status" hidden><span></span><button class="film-action" type="button" hidden></button></div></dialog>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b742565c8477fa',t:'MTc5NzUyNDQ2OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b742565c8477fa',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>
+

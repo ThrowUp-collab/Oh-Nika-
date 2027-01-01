@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1210" height="308" viewBox="0 0 1210 308" role="img" aria-labelledby="name">
+<title id="name">Oh, Nika!</title>
+<defs><mask id="buns" maskUnits="userSpaceOnUse" x="0" y="0" width="260" height="300"><path fill="white" d="M0 0H260V300H0Z"/><ellipse cx="129" cy="166" rx="118" ry="116" fill="black"/></mask></defs>
+<g fill="#774bdd">
+<g mask="url(#buns)"><ellipse cx="58" cy="78" rx="40" ry="39"/><ellipse cx="199" cy="78" rx="40" ry="39"/></g>
+<circle cx="755" cy="75" r="25"/><circle cx="1160" cy="246" r="24"/>
+</g>
+<g fill="#241d42" fill-rule="evenodd">
+<path d="M20 166a109 107 0 1 0 218 0a109 107 0 1 0 -218 0M59 166a70 69 0 1 0 140 0a70 69 0 1 0 -140 0"/>
+<ellipse cx="102" cy="159" rx="8" ry="13"/><ellipse cx="156" cy="159" rx="8" ry="13"/>
+<circle cx="451" cy="246" r="24"/>
+<path d="M954 194a81 79 0 1 0 162 0a81 79 0 1 0 -162 0M994 194a41 42 0 1 0 82 0a41 42 0 1 0 -82 0"/>
+</g>
+<g fill="none" stroke="#241d42" stroke-width="42" stroke-linecap="round" stroke-linejoin="round">
+<path stroke-width="7.4" d="M117 182C117 190 126 191 129 184C132 191 141 190 141 182"/>
+<path d="M278 78V248M278 195C278 114 385 101 385 181V248"/>
+<path stroke-width="20" d="M464 247C466 266 453 283 436 292"/>
+<path stroke-width="44" d="M547 248V86L681 243V81"/>
+<path d="M755 140V248M824 78V248M1098 140V248M1171 82L1164 191"/>
+<path stroke-width="41.2" d="M829 209L921 139M868 181L929 248"/>
+</g></svg>
