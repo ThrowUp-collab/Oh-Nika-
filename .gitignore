@@ -1,0 +1,9 @@
+# Результаты сборки handoff-архива (join_parts.py --unpack)
+передача-2027-01-01/распаковано/
+передача-2027-01-01/nika-handoff-full.zip
+
+# Служебное
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
