@@ -311,11 +311,16 @@ def render_dialog(doc: dict, s: dict, title: str) -> str:
                 if st["text"]:
                     o.append(st["text"].strip() + "\n")
                 if act:
+                    if s["reasoningSteps"] > 0:
+                        reflink = (
+                            f"[размышления](03-размышления.md#{st['id'].replace('.', '-').lower()})"
+                        )
+                    else:
+                        reflink = "размышления не сохранились в экспорте"
                     o.append(
                         f"<sub>↳ шаг "
                         f"[`{st['id']}`](02-инструменты.md#{st['id'].replace('.', '-').lower()})"
-                        f" · {act[0]} · "
-                        f"[размышления](03-размышления.md#{st['id'].replace('.', '-').lower()})</sub>\n"
+                        f" · {act[0]} · {reflink}</sub>\n"
                     )
             o.append("\n---\n")
     return "\n".join(o)
@@ -408,6 +413,12 @@ def render_reasoning(doc: dict, s: dict, title: str) -> str:
         "> Ответы — в [`01-беседа.md`](01-беседа.md), действия — в [`02-инструменты.md`](02-инструменты.md).\n"
     )
     o.append(f"\n**Блоков размышлений: {s['reasoningSteps']}** · {human_size(s['reasoningChars'])} символов\n")
+    if s["reasoningSteps"] == 0:
+        o.append(
+            "\n> ⚠️ Ни одного блока размышлений не сохранилось. Это ограничение самой выгрузки"
+            " (в её предупреждениях — см. «Источник» в `00-индекс.md` — это написано прямо),"
+            " а не потеря при разборке: слой пуст потому, что пуст в источнике.\n"
+        )
     o.append("\n---\n")
     turn = 0
     for m in doc["messages"]:
@@ -471,6 +482,11 @@ def render_index(doc: dict, s: dict, title: str, files: list[tuple[str, str, int
         f"| Символов в выводе команд | {human_size(s['toolOutputChars'])} |\n"
         f"| Длительность работы | {s['durationMs'] / 1000:.0f} с |\n"
     )
+    if s["reasoningSteps"] == 0:
+        o.append(
+            "\n> ⚠️ Reasoning в этом экспорте пуст: экспортер прямо пишет об этом в предупреждениях ниже. "
+            "Слой `03-размышления.md` — только шапка; отсутствие текста там — не потеря данных.\n"
+        )
     if s["byTool"]:
         o.append("\n## Чем работал\n")
         o.append("| Инструмент | Вызовов |\n|---|---|\n")
