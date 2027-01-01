@@ -1,0 +1,93 @@
+{
+  "измерено_в": "2027-01-01T11:43:14+00:00",
+  "сайт": {
+    "index_html": {
+      "http": 200,
+      "bytes": 35259
+    },
+    "style.css": {
+      "http": 200,
+      "bytes": 57678
+    },
+    "main.js": {
+      "http": 200,
+      "bytes": 52395
+    },
+    "languages.js": {
+      "http": 200,
+      "bytes": 144249
+    },
+    "actor.js": {
+      "http": 200,
+      "bytes": 6429
+    },
+    "media/poses.webp": {
+      "http": 200,
+      "bytes": 587926
+    },
+    "media/companion.bin": {
+      "http": 404,
+      "bytes": 0
+    },
+    "media/film.mp4": {
+      "http": 200,
+      "bytes": 13107896,
+      "seconds": 52.0
+    },
+    "api/clock": {
+      "http": 200,
+      "marks": [
+        3,
+        11,
+        9,
+        0,
+        0,
+        12
+      ],
+      "seconds": 44,
+      "msToTick": 976,
+      "done": false
+    },
+    "live-status": {
+      "http": 200,
+      "visible": true,
+      "start": 1798840500000,
+      "live": false,
+      "now": 1798803796264,
+      "start_iso": "2027-01-01T21:55:00+00:00"
+    },
+    "languages": [
+      "de",
+      "en",
+      "es",
+      "fr",
+      "id",
+      "it",
+      "ja",
+      "ko",
+      "pl",
+      "pt-BR",
+      "ru",
+      "tr"
+    ],
+    "cname_www": "custom-domains.chatgpt.site",
+    "apex_redirect": 200
+  },
+  "соцсети": {
+    "discord": {
+      "название": "Oh, Nika!",
+      "участников": 103,
+      "онлайн": 25
+    },
+    "tiktok": {
+      "http": 200,
+      "подписчиков": 8018,
+      "лайков": 108400,
+      "видео": 28
+    },
+    "youtube": {
+      "http": 200,
+      "подписчиков": "19"
+    }
+  }
+}
