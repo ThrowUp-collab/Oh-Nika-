@@ -311,11 +311,16 @@ def render_dialog(doc: dict, s: dict, title: str) -> str:
                 if st["text"]:
                     o.append(st["text"].strip() + "\n")
                 if act:
+                    if s["reasoningSteps"] > 0:
+                        reflink = (
+                            f"[размышления](03-размышления.md#{st['id'].replace('.', '-').lower()})"
+                        )
+                    else:
+                        reflink = "размышления не сохранились в экспорте"
                     o.append(
                         f"<sub>↳ шаг "
                         f"[`{st['id']}`](02-инструменты.md#{st['id'].replace('.', '-').lower()})"
-                        f" · {act[0]} · "
-                        f"[размышления](03-размышления.md#{st['id'].replace('.', '-').lower()})</sub>\n"
+                        f" · {act[0]} · {reflink}</sub>\n"
                     )
             o.append("\n---\n")
     return "\n".join(o)
@@ -408,6 +413,12 @@ def render_reasoning(doc: dict, s: dict, title: str) -> str:
         "> Ответы — в [`01-беседа.md`](01-беседа.md), действия — в [`02-инструменты.md`](02-инструменты.md).\n"
     )
     o.append(f"\n**Блоков размышлений: {s['reasoningSteps']}** · {human_size(s['reasoningChars'])} символов\n")
+    if s["reasoningSteps"] == 0:
+        o.append(
+            "\n> ⚠️ Ни одного блока размышлений не сохранилось. Это ограничение самой выгрузки"
+            " (в её предупреждениях — см. «Источник» в `00-индекс.md` — это написано прямо),"
+            " а не потеря при разборке: слой пуст потому, что пуст в источнике.\n"
+        )
     o.append("\n---\n")
     turn = 0
     for m in doc["messages"]:
@@ -428,7 +439,13 @@ def render_reasoning(doc: dict, s: dict, title: str) -> str:
 # Индекс
 # --------------------------------------------------------------------------- #
 
-def render_index(doc: dict, s: dict, title: str, files: list[tuple[str, str, int]]) -> str:
+def render_index(
+    doc: dict,
+    s: dict,
+    title: str,
+    files: list[tuple[str, str, int]],
+    script: str = "humanize_export.py",
+) -> str:
     src = doc["source"]
     o = [f"# {title} — карта разбора\n"]
     o.append(
@@ -471,6 +488,11 @@ def render_index(doc: dict, s: dict, title: str, files: list[tuple[str, str, int
         f"| Символов в выводе команд | {human_size(s['toolOutputChars'])} |\n"
         f"| Длительность работы | {s['durationMs'] / 1000:.0f} с |\n"
     )
+    if s["reasoningSteps"] == 0:
+        o.append(
+            "\n> ⚠️ Reasoning в этом экспорте пуст: экспортер прямо пишет об этом в предупреждениях ниже. "
+            "Слой `03-размышления.md` — только шапка; отсутствие текста там — не потеря данных.\n"
+        )
     if s["byTool"]:
         o.append("\n## Чем работал\n")
         o.append("| Инструмент | Вызовов |\n|---|---|\n")
@@ -501,7 +523,7 @@ def render_index(doc: dict, s: dict, title: str, files: list[tuple[str, str, int
             o.append(f"- {w}\n")
     o.append("\n## Как пересобрать\n")
     o.append(
-        "```bash\npython3 humanize_export.py <экспорт.json> -o . --title \"Название разговора\"\n```\n"
+        f"```bash\npython3 {script} <экспорт.json> -o . --title \"Название разговора\"\n```\n"
         "Скрипт не требует зависимостей и ничего не отправляет в сеть; "
         "на выходе те же четыре файла + JSON.\n"
     )
@@ -509,6 +531,17 @@ def render_index(doc: dict, s: dict, title: str, files: list[tuple[str, str, int
 
 
 # --------------------------------------------------------------------------- #
+
+def script_hint(out_dir: str) -> str:
+    """Путь к этому скрипту относительно выходной папки — чтобы команда «как
+    пересобрать» работала из папки разговора. Если относительный путь уводит
+    слишком далеко (генерация во временную папку), печатается просто имя файла."""
+    rel = os.path.relpath(os.path.abspath(__file__), os.path.abspath(out_dir))
+    parts = rel.split(os.sep)
+    if parts.count("..") > 2 or not os.path.isfile(os.path.join(out_dir, rel)):
+        return os.path.basename(__file__)
+    return rel.replace(os.sep, "/")
+
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Разложить экспорт Arena Agent на читаемые слои")
@@ -534,7 +567,7 @@ def main() -> int:
     ]
 
     content = {
-        "00-индекс.md": render_index(doc, s, title, files),
+        "00-индекс.md": render_index(doc, s, title, files, script_hint(args.out)),
         "01-беседа.md": render_dialog(doc, s, title),
         "02-инструменты.md": render_tools_md(doc, s, title, args.out_limit),
         "03-размышления.md": render_reasoning(doc, s, title),
